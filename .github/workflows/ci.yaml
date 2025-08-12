@@ -28,7 +28,7 @@ jobs:
         TARGET_CMAKE_ARGS: ["-DCMAKE_BUILD_TYPE=Release -DENABLE_LOCKFREE=OFF", "-DCMAKE_BUILD_TYPE=Release -DENABLE_LOCKFREE=ON"]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/cache@v4 # fetch/store the directory used by ccache before/after the ci run
         with:
           path: ${{ matrix.CCACHE_DIR }}
@@ -48,7 +48,7 @@ jobs:
     if: ${{ needs.industrial_ci.result == 'success' && (( github.event_name == 'push' && github.ref == 'refs/heads/stable' ) || (github.event_name == 'workflow_dispatch' && github.event.inputs.build_docs == 'true' ))}}
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Install dependencies
         run: |
           bash -c 'sudo apt update; \
